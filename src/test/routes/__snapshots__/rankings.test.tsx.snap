@@ -52,7 +52,7 @@ exports[`route /rankings (RankingsList) snapshot > matches snapshot with three p
     </h3>
     <div
       class="recharts-responsive-container"
-      style="width: 100%; height: 280px; min-width: 0;"
+      style="width: 100%; height: 280px; min-width: 0px;"
     >
       <!-- recharts -->
     </div>

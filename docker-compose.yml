@@ -30,7 +30,7 @@ services:
       DB_URL: jdbc:mariadb://localhost:3306/${DB_NAME:-nykreditfoosballunity}?useSsl=false
       DB_USER: ${DB_USER:-football}
       DB_PASSWORD: ${DB_PASSWORD:-football}
-      ALLOWED_ORIGINS: ${VITE_BACKEND_URL:-http://localhost:5173}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:4200}
       QUARKUS_HTTP_PORT: "5051"
     depends_on:
       mariadb:

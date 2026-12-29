@@ -10,7 +10,7 @@
  * that's the parity gate from the consumer side.
  *
  * The default test setup (src/test-setup.ts) starts an MSW server with
- * `onUnhandledRequest: 'error'`, which would intercept and fail every real
+ * `onUnhandledFrame: 'error'`, which would intercept and fail every real
  * fetch call. Rather than tearing the global server down (which conflicts
  * with the global `beforeAll` / `afterAll`), the contract suite registers
  * a `passthrough()` handler covering the configured base URL for the

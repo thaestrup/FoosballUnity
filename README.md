@@ -26,7 +26,7 @@ Services
 |-----------|-----------------------------|-------|------------------------------------------------------------------|
 | mariadb   | `mariadb:10.11`             | 3306  | DB `nykreditfoosballunity`, user `football` (no pw)              |
 | backend   | `eclipse-temurin:11-jdk`    | 5050  | Runs `./gradlew run`. Dev: bind-mounts source. Prod: built image.|
-| frontend  | `node:20-alpine` (dev)      | 4200  | Vite dev server against bind-mounted source                      |
+| frontend  | `node:24-alpine` (dev)      | 4200  | Vite dev server against bind-mounted source                      |
 | frontend  | `nginx:alpine` (prod)       | 8080  | Static `dist/` served by nginx, port set by `FRONTEND_PORT`      |
 
 Quick start
@@ -151,7 +151,7 @@ Stack
 -----
 
 - React 19 + TypeScript (strict)
-- Vite 7 build / dev server
+- Vite 8 build / dev server
 - TanStack Router (file-based) + TanStack Query
 - React Hook Form + Zod for forms and schema-at-the-edge runtime parsing
 - Recharts for the rankings chart

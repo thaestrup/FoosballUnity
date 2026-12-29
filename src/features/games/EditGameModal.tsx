@@ -13,7 +13,7 @@ import styles from './EditGameModal.module.css'
 // sent unchanged on save.
 const Schema = z.object({
   winner: z.enum(['red', 'blue', 'draw']),
-  points_at_stake: z.coerce.number().int().min(0).max(99),
+  points_at_stake: z.coerce.number<number>().int().min(0).max(99),
 })
 
 type FormValues = z.infer<typeof Schema>
