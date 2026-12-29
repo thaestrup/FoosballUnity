@@ -44,7 +44,7 @@ if (typeof window.sessionStorage?.clear !== 'function') installStorageShim('sess
 const contractMode = process.env.VITE_CONTRACT_TESTS === '1'
 
 if (!contractMode) {
-  beforeAll(() => server.listen({ onUnhandledRequest: 'error' }))
+  beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
   afterAll(() => server.close())
 }
 afterEach(() => {

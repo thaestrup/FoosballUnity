@@ -127,7 +127,7 @@ const PointsOverTime = ({ name, games }: { name: string; games: Game[] }) => {
                 color: 'var(--text)',
               }}
               labelFormatter={(label) => label}
-              formatter={(value: number) => [value, 'points']}
+              formatter={(value) => [value, 'points']}
               cursor={{ stroke: 'var(--border-strong)' }}
             />
             <Line
@@ -211,7 +211,7 @@ const PlayerGameRow = ({ game, player }: { game: Game; player: string }) => {
   const onRed = game.player_red_1 === player || game.player_red_2 === player
   const winner = winnerSide(game.match_winner)
 
-  let outcome: 'win' | 'loss' | 'tie' | 'unknown' = 'unknown'
+  let outcome: 'win' | 'loss' | 'tie' | 'unknown'
   if (winner === 'tie') outcome = 'tie'
   else if (winner === 'unknown') outcome = 'unknown'
   else if ((onRed && winner === 'red') || (!onRed && winner === 'blue')) outcome = 'win'

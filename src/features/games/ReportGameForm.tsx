@@ -17,8 +17,8 @@ const Schema = z
     blue1: z.string().min(1, 'Required'),
     blue2: z.string().min(1, 'Required'),
     winner: z.enum(['red', 'blue', 'draw']),
-    points: z.coerce.number().int().min(0).max(99),
-    table: z.coerce.number().int().min(1).max(99),
+    points: z.coerce.number<number>().int().min(0).max(99),
+    table: z.coerce.number<number>().int().min(1).max(99),
   })
   .refine(
     ({ red1, red2, blue1, blue2 }) => new Set([red1, red2, blue1, blue2]).size === 4,
