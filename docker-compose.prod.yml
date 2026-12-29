@@ -5,14 +5,14 @@ services:
     image: docker.io/library/mariadb:10.11
     container_name: foosball-mariadb
     network_mode: host
+    command: ["--bind-address=127.0.0.1"]
     environment:
-      MARIADB_ROOT_PASSWORD: root
-      MARIADB_DATABASE: nykreditfoosballunity
-      MARIADB_USER: football
-      MARIADB_ALLOW_EMPTY_PASSWORD: "yes"
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+      MARIADB_DATABASE: ${DB_NAME:-nykreditfoosballunity}
+      MARIADB_USER: ${DB_USER:-football}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-football}
     volumes:
       - mariadb-data:/var/lib/mysql
-      - ../TableSoccerREST/db-init:/docker-entrypoint-initdb.d:ro,Z
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 5s
@@ -21,12 +21,18 @@ services:
     restart: unless-stopped
 
   backend:
-    build: ../TableSoccerREST
+    build:
+      context: ../TableSoccerREST
+      dockerfile: src/main/docker/Dockerfile.jvm
     image: foosball-backend:prod
     container_name: foosball-backend
     network_mode: host
-    volumes:
-      - gradle-cache:/root/.gradle
+    environment:
+      DB_URL: jdbc:mariadb://localhost:3306/${DB_NAME:-nykreditfoosballunity}?useSsl=false
+      DB_USER: ${DB_USER:-football}
+      DB_PASSWORD: ${DB_PASSWORD:-football}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:8080}
+      QUARKUS_HTTP_PORT: "5051"
     depends_on:
       mariadb:
         condition: service_healthy
@@ -36,8 +42,6 @@ services:
     build:
       context: .
       target: prod
-      args:
-        VITE_BACKEND_URL: ${VITE_BACKEND_URL:-http://localhost:5050}
     image: foosball-frontend:prod
     container_name: foosball-frontend
     network_mode: host
@@ -49,4 +53,3 @@ services:
 
 volumes:
   mariadb-data:
-  gradle-cache:

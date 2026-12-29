@@ -5,6 +5,7 @@ services:
     image: docker.io/library/mariadb:10.11
     container_name: foosball-mariadb
     network_mode: host
+    command: ["--bind-address=127.0.0.1"]
     environment:
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
       MARIADB_DATABASE: ${DB_NAME:-nykreditfoosballunity}

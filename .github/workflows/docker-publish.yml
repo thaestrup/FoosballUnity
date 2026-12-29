@@ -47,8 +47,6 @@ jobs:
           context: .
           file: Dockerfile
           target: prod
-          build-args: |
-            VITE_BACKEND_URL=http://localhost:5051
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
