@@ -4,8 +4,15 @@ import { useSyncExternalStore } from 'react'
 // away when the tab closes — by design, so a stale override can't silently
 // follow you across browser restarts.
 const STORAGE_KEY = 'backendUrl:override'
-const DEFAULT_URL =
-  import.meta.env.VITE_BACKEND_URL ?? 'http://localhost:5050'
+// A value starting with "/" is a path on the host that serves the app.
+export const resolveBackendUrl = (configured: string): string =>
+  configured.startsWith('/')
+    ? `${window.location.origin}${configured}`
+    : configured
+
+const DEFAULT_URL = resolveBackendUrl(
+  import.meta.env.VITE_BACKEND_URL ?? 'http://localhost:5051',
+)
 
 type Listener = () => void
 const listeners = new Set<Listener>()

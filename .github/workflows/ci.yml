@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [master, main, react]
 
+permissions:
+  contents: read
+
 jobs:
   ci:
     runs-on: ubuntu-latest

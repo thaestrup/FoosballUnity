@@ -3,7 +3,9 @@ import {
   clearBackendUrlOverride,
   getBackendUrl,
   getBackendUrlDefault,
+  httpToWsUrl,
   isBackendUrlOverridden,
+  resolveBackendUrl,
   setBackendUrlOverride,
 } from './backendUrl'
 
@@ -50,5 +52,21 @@ describe('backendUrl store', () => {
       })
     expect(() => setBackendUrlOverride('http://nope.test')).not.toThrow()
     spy.mockRestore()
+  })
+})
+
+describe('resolveBackendUrl', () => {
+  it('turns a path into a URL on the current host', () => {
+    const url = resolveBackendUrl('/api')
+    expect(url).toBe(`${window.location.origin}/api`)
+    expect(httpToWsUrl(url)).toBe(
+      `${window.location.origin.replace(/^http/, 'ws')}/api`,
+    )
+  })
+
+  it('keeps a full URL', () => {
+    expect(resolveBackendUrl('http://example.test:9000')).toBe(
+      'http://example.test:9000',
+    )
   })
 })
