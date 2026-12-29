@@ -15,11 +15,11 @@ export const Avatar = ({ name, className }: Props) => {
   const [errored, setErrored] = useState(false)
   const version = usePhotoVersion(name)
 
-  // Reset the error flag whenever the name changes — the next player
-  // might have a photo even if the previous one didn't.
+  // Retry when the name or the photo version changes: the next player, or
+  // a new upload, might have a photo even if the last request failed.
   useEffect(() => {
     setErrored(false)
-  }, [name])
+  }, [name, version])
 
   if (errored) {
     return <DefaultAvatar className={className} />

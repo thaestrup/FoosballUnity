@@ -54,6 +54,15 @@ describe('Avatar', () => {
     expect(screen.queryByRole('img', { name: /no photo/i })).toBeNull()
   })
 
+  it('shows a newly uploaded photo after an earlier 404', () => {
+    const { container } = render(<Avatar name="Lars" />)
+    fireEvent.error(container.querySelector('img')!)
+    expect(container.querySelector('img')).toBeNull()
+
+    act(() => bumpPhotoVersion('Lars'))
+    expect(container.querySelector('img')?.src).toMatch(/[?&]v=1$/)
+  })
+
   it('updates the src after bumpPhotoVersion is called', () => {
     const { container } = render(<Avatar name="Lars" />)
     const initialSrc = container.querySelector('img')!.src
