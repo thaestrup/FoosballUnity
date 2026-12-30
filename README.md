@@ -1,6 +1,48 @@
 FoosballUnity
 =============
 
+Tournament organizer for foosball / table soccer: players, matches, rankings and a match timer.
+
+## 🚀 Run it
+
+**You don't need to clone anything.** The app runs from public container images. You only need [Podman](https://podman.io) or [Docker](https://docs.docker.com/engine/install/) with Compose, and one file:
+
+```
+mkdir foosball && cd foosball
+curl -LO https://raw.githubusercontent.com/thaestrup/FoosballUnity/master/docker-compose.registry.yml
+podman compose -f docker-compose.registry.yml up -d
+```
+
+**Open http://localhost:8080** and add your players. Other devices on your network use `http://<this machine>:8080`. With Docker, write `docker` instead of `podman`.
+
+> [!IMPORTANT]
+> Use it on a trusted network only. There is no login, so anyone who can open the app can change or delete all data.
+
+| To do this         | Run this in the same folder                                                                                    |
+|--------------------|----------------------------------------------------------------------------------------------------------------|
+| Update             | `podman compose -f docker-compose.registry.yml pull`, then the `up -d` command again                           |
+| Stop, keep data    | `podman compose -f docker-compose.registry.yml down`                                                           |
+| Use a fixed version| `TAG=1.1.0 podman compose -f docker-compose.registry.yml up -d`                                                |
+
+To choose your own database passwords or another port, create a file named `.env` in the same folder **before the first start**:
+
+```
+DB_PASSWORD=choose-one
+DB_ROOT_PASSWORD=choose-another
+FRONTEND_PORT=8080
+```
+
+The images are built for x86-64 (Intel/AMD) machines. The compose file uses host networking. In Docker Desktop, turn that on first under Settings → Resources → Network.
+
+If the app is served over HTTPS by a proxy in front of it, set `ALLOWED_ORIGINS` in `.env` to its public address, e.g. `https://foosball.example.com`.
+
+---
+
+Development
+===========
+
+The rest of this page is for working on the code.
+
 Frontend (React 19 + TypeScript + Vite) for the foosball / table soccer tournament organizer. This repo also hosts the `docker-compose.yml` that orchestrates the full stack (frontend + backend + database).
 
 The backend lives in a sibling repo:
@@ -38,8 +80,8 @@ requires a login, and block port 5051.
 
 Set `DB_PASSWORD` and `DB_ROOT_PASSWORD` in `.env` before the first start.
 
-Quick start
------------
+Start the dev stack
+-------------------
 
 ```
 ./scripts/init-env.sh                       # creates .env from .env.example (no-op if present)
@@ -52,38 +94,22 @@ new database has no players; add them on the players page.
 After an update that changes `package.json`, run `npm ci` before starting the
 dev stack, because it uses the `node_modules` in this folder.
 
-Run from registry
------------------
-
-To run without the source code, use `docker-compose.registry.yml`. It pulls the
-backend and frontend from GHCR.
-
-```
-podman compose -f docker-compose.registry.yml up -d
-# http://<this machine>:${FRONTEND_PORT:-8080}
-```
-
-Pin a version with `TAG`, without the `v`:
-`TAG=1.0.0 podman compose -f docker-compose.registry.yml up -d`.
-
-If the app is served over HTTPS by a proxy in front of it, set
-`ALLOWED_ORIGINS` to its public address, e.g. `https://foosball.example.com`.
-
-### Release flow
+Release flow
+------------
 
 Images are built and pushed by `.github/workflows/docker-publish.yml` on any `v*` tag. To cut a release:
 
 ```
-git tag v1.0.0
-git push origin v1.0.0
+git tag vX.Y.Z
+git push origin vX.Y.Z
 ```
 
-The workflow publishes `ghcr.io/thaestrup/foosballunity:1.0.0` (plus `1.0`, `1`, and `latest`). The backend repo (`TableSoccerREST`) has a matching workflow — tag both repos together to keep versions aligned.
+The workflow publishes `ghcr.io/thaestrup/foosballunity:X.Y.Z` (plus `X.Y`, `X`, and `latest`). The backend repo (`TableSoccerREST`) has a matching workflow — tag both repos together to keep versions aligned.
 
 Production-style run
 --------------------
 
-Same as the registry setup, but builds both images from source:
+Same as the setup at the top, but builds both images from source:
 
 ```
 podman compose down                         # stop dev first if it's running
